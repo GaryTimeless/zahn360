@@ -1060,24 +1060,53 @@
         }
 
         .job-item {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            padding: 1.8rem 0;
-            border-bottom: 1px solid var(--overlay-subtle);
-            transition: var(--transition);
+            border-bottom: 1px solid;
         }
 
         .job-item:first-child {
-            border-top: 1px solid var(--overlay-subtle);
+            border-top: 1px solid;
         }
 
-        .job-item:hover {
-            padding-left: 1rem;
-            background: var(--turquoise-muted);
+        .job-item summary {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+            list-style: none;
+            cursor: pointer;
+            padding: 1.6rem 0;
         }
+
+        .job-item summary::-webkit-details-marker { display: none; }
+        .job-item summary:hover { background: var(--turquoise-muted); }
+        .job-item summary:focus-visible { outline: 2px solid #14756f; }
+        .job-item summary::after {
+            content: "+";
+            color: #14756f;
+            font-size: 1.8rem;
+            font-weight: 300;
+        }
+        .job-item[open] summary::after { content: "−"; }
+        .job-body {
+            padding-bottom: 2rem;
+            font-size: 1rem;
+            line-height: 1.65;
+            color: #414141;
+        }
+        .job-body p { max-width: 72ch; }
+        .job-columns {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem 3rem;
+            margin: 1.5rem 0;
+        }
+        .job-columns h3 { font-weight: 500; font-size: 1.05rem; color: #111; }
+        .job-columns ul { padding-left: 1.2rem; }
+        .job-columns li { margin-top: .5rem; }
+        .job-columns li::marker { color: #14756f; }
 
         .job-name {
+            display: block;
             font-family: var(--font-serif);
             font-size: 1.15rem;
             font-weight: 400;
@@ -2372,11 +2401,9 @@
         }
 
         @media (max-width: 768px) {
-            .job-item {
-                flex-direction: column;
-                align-items: flex-start;
-                gap: 1rem;
-            }
+            .job-columns { grid-template-columns: 1fr; }
+            .job-item .job-meta { flex-wrap: wrap; gap: .3rem 1rem; }
+            .job-body .btn { padding-inline: 1rem; letter-spacing: 2px; }
 
             .form-row {
                 grid-template-columns: 1fr;
@@ -3546,8 +3573,8 @@
                 </div>
                 <div class="perk-item">
                     <div class="perk-icon"></div>
-                    <h3>Attraktives Paket</h3>
-                    <p>Faire Vergütung, flexible Arbeitszeiten, Fortbildungen und familiäres Betriebsklima.</p>
+                    <h3>Zusammenarbeit mit Praxen</h3>
+                    <p>Im Austausch mit Zahnarztpraxen stimmen wir Form, Farbe und Funktion des Zahnersatzes ab.</p>
                 </div>
             </div>
 
@@ -3559,39 +3586,84 @@
 
             <!-- STELLEN -->
             <div class="jobs-list">
-                <div class="job-item fade-in">
-                    <div>
-                        <div class="job-name">Zahntechniker (m/w/d) — Prothetik / Keramik</div>
-                        <div class="job-meta">
-                            <span>Weinheim</span>
-                            <span>Vollzeit</span><span>Ab sofort</span>
+                <details class="job-item">
+                    <summary>
+                        <span>
+                            <span class="job-name">Zahntechniker (m/w/d) — Prothetik / Keramik</span>
+                            <span class="job-meta">
+                                <span>Weinheim</span>
+                                <span>Vollzeit</span><span>Ab sofort</span>
+                            </span>
+                        </span>
+                    </summary>
+                    <div class="job-body">
+                        <p>Wie fügt sich eine Krone möglichst natürlich in die Zahnreihe ein? In der Prothetik und Keramik stimmst du Form, Farbe und Funktion aufeinander ab.</p>
+                        <div class="job-columns">
+                            <div>
+                                <h3>Deine Aufgaben</h3>
+                                <ul><li>Du fertigst und bearbeitest individuellen Zahnersatz.</li><li>Du verblendest Kronen und Brücken mit Keramik und arbeitest feine Farbverläufe heraus.</li><li>Du prüfst Passung und Biss und besprichst Anpassungen mit dem Team.</li></ul>
+                            </div>
+                            <div>
+                                <h3>Das bringst du mit</h3>
+                                <ul><li>Eine abgeschlossene Ausbildung in der Zahntechnik</li><li>Ein gutes Auge für Zahnformen, Farben und Oberflächen</li><li>Eine ruhige Hand und Freude an präziser Handarbeit</li></ul>
+                            </div>
                         </div>
+                        <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Zahntechniker%20%28m%2Fw%2Fd%29%20%E2%80%94%20Prothetik%20%2F%20Keramik"
+                            aria-label="Per E-Mail bewerben für Zahntechniker (m/w/d) — Prothetik / Keramik">Per E-Mail bewerben</a>
                     </div>
-                    <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Zahntechniker%20%28m%2Fw%2Fd%29%20%E2%80%94%20Prothetik%20%2F%20Keramik"
-                        aria-label="Per E-Mail bewerben für Zahntechniker (m/w/d) — Prothetik / Keramik">Bewerben</a>
-                </div>
-                <div class="job-item fade-in">
-                    <div>
-                        <div class="job-name">Zahntechniker (m/w/d) — CAD/CAM Spezialist</div>
-                        <div class="job-meta">
-                            <span>Weinheim</span>
-                            <span>Vollzeit / Teilzeit</span><span>Ab sofort</span>
+                </details>
+                <details class="job-item">
+                    <summary>
+                        <span>
+                            <span class="job-name">Zahntechniker (m/w/d) — CAD/CAM Spezialist</span>
+                            <span class="job-meta">
+                                <span>Weinheim</span>
+                                <span>Vollzeit / Teilzeit</span><span>Ab sofort</span>
+                            </span>
+                        </span>
+                    </summary>
+                    <div class="job-body">
+                        <p>Vom digitalen Abdruck bis zum gefrästen Werkstück begleitest du die Herstellung von Zahnersatz. Dabei verbindest du die Konstruktion am Bildschirm mit der Arbeit im Labor.</p>
+                        <div class="job-columns">
+                            <div>
+                                <h3>Deine Aufgaben</h3>
+                                <ul><li>Du prüfst Scandaten und klärst offene Fragen mit dem Team.</li><li>Du konstruierst Kronen und Brücken in der CAD-Software.</li><li>Du bereitest die Daten für die Fräsmaschine vor und prüfst das Ergebnis am Werkstück.</li></ul>
+                            </div>
+                            <div>
+                                <h3>Das bringst du mit</h3>
+                                <ul><li>Eine Ausbildung in der Zahntechnik oder vergleichbare praktische Erfahrung</li><li>Erfahrung mit CAD/CAM in der Zahntechnik</li><li>Räumliches Vorstellungsvermögen und Freude daran, technische Probleme zu lösen</li></ul>
+                            </div>
                         </div>
+                        <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Zahntechniker%20%28m%2Fw%2Fd%29%20%E2%80%94%20CAD%2FCAM%20Spezialist"
+                            aria-label="Per E-Mail bewerben für Zahntechniker (m/w/d) — CAD/CAM Spezialist">Per E-Mail bewerben</a>
                     </div>
-                    <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Zahntechniker%20%28m%2Fw%2Fd%29%20%E2%80%94%20CAD%2FCAM%20Spezialist"
-                        aria-label="Per E-Mail bewerben für Zahntechniker (m/w/d) — CAD/CAM Spezialist">Bewerben</a>
-                </div>
-                <div class="job-item fade-in">
-                    <div>
-                        <div class="job-name">Auszubildender Zahntechniker (m/w/d)</div>
-                        <div class="job-meta">
-                            <span>Weinheim</span>
-                            <span>Ausbildung</span>
+                </details>
+                <details class="job-item">
+                    <summary>
+                        <span>
+                            <span class="job-name">Auszubildender Zahntechniker (m/w/d)</span>
+                            <span class="job-meta">
+                                <span>Weinheim</span>
+                                <span>Ausbildung</span>
+                            </span>
+                        </span>
+                    </summary>
+                    <div class="job-body">
+                        <p>Du arbeitest gern mit den Händen und bist neugierig auf digitale Technik? In der Ausbildung lernst du, wie aus einem Abdruck oder einem Scan passgenauer Zahnersatz entsteht.</p>
+                        <div class="job-columns">
+                            <div>
+                                <h3>Das lernst du</h3>
+                                <ul><li>Du lernst, Modelle anzufertigen und mit unterschiedlichen Materialien zu arbeiten.</li><li>Du übst, Zahnformen nachzubilden und Oberflächen zu polieren.</li><li>Du lernst, wie das Team Zahnersatz am Computer entwirft und im Labor fertigt.</li></ul>
+                            </div>
+                            <div>
+                                <h3>Das bringst du mit</h3>
+                                <ul><li>Freude am Basteln, Zeichnen oder Modellieren</li><li>Geduld und ein Auge für kleine Unterschiede in Form und Farbe</li><li>Neugier und den Mut, nachzufragen, wenn etwas unklar ist</li></ul>
+                            </div>
                         </div>
+                        <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Auszubildender%20Zahntechniker%20%28m%2Fw%2Fd%29"
+                            aria-label="Per E-Mail bewerben für Auszubildender Zahntechniker (m/w/d)">Per E-Mail bewerben</a>
                     </div>
-                    <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Auszubildender%20Zahntechniker%20%28m%2Fw%2Fd%29"
-                        aria-label="Per E-Mail bewerben für Auszubildender Zahntechniker (m/w/d)">Bewerben</a>
-                </div>
+                </details>
             </div>
             <p style="margin-top:1.5rem">Bewerbungen per E-Mail an <a style="color:inherit" href="mailto:info@zahn360.com">info@zahn360.com</a></p>
             <!-- /STELLEN -->
