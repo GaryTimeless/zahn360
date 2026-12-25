@@ -3567,8 +3567,8 @@
                             <span>Vollzeit</span><span>Ab sofort</span>
                         </div>
                     </div>
-                    <button class="btn btn-dark-outline" data-title="Zahntechniker (m/w/d) — Prothetik / Keramik"
-                        onclick="openApplyModal(this.dataset.title)">Bewerben</button>
+                    <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Zahntechniker%20%28m%2Fw%2Fd%29%20%E2%80%94%20Prothetik%20%2F%20Keramik"
+                        aria-label="Per E-Mail bewerben für Zahntechniker (m/w/d) — Prothetik / Keramik">Bewerben</a>
                 </div>
                 <div class="job-item fade-in">
                     <div>
@@ -3578,8 +3578,8 @@
                             <span>Vollzeit / Teilzeit</span><span>Ab sofort</span>
                         </div>
                     </div>
-                    <button class="btn btn-dark-outline" data-title="Zahntechniker (m/w/d) — CAD/CAM Spezialist"
-                        onclick="openApplyModal(this.dataset.title)">Bewerben</button>
+                    <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Zahntechniker%20%28m%2Fw%2Fd%29%20%E2%80%94%20CAD%2FCAM%20Spezialist"
+                        aria-label="Per E-Mail bewerben für Zahntechniker (m/w/d) — CAD/CAM Spezialist">Bewerben</a>
                 </div>
                 <div class="job-item fade-in">
                     <div>
@@ -3589,10 +3589,11 @@
                             <span>Ausbildung</span>
                         </div>
                     </div>
-                    <button class="btn btn-dark-outline" data-title="Auszubildender Zahntechniker (m/w/d)"
-                        onclick="openApplyModal(this.dataset.title)">Bewerben</button>
+                    <a class="btn btn-dark-outline" href="mailto:info@zahn360.com?subject=Bewerbung%20%E2%80%93%20Auszubildender%20Zahntechniker%20%28m%2Fw%2Fd%29"
+                        aria-label="Per E-Mail bewerben für Auszubildender Zahntechniker (m/w/d)">Bewerben</a>
                 </div>
             </div>
+            <p style="margin-top:1.5rem">Bewerbungen per E-Mail an <a style="color:inherit" href="mailto:info@zahn360.com">info@zahn360.com</a></p>
             <!-- /STELLEN -->
         </div>
     </section>
@@ -3881,7 +3882,7 @@
                     </ul>
                 </div>
 
-                <form class="contact-form fade-in-right" id="contactForm" onsubmit="prepareMail(event, false)">
+                <form class="contact-form fade-in-right" id="contactForm" onsubmit="prepareMail(event)">
                     <h3 class="form-heading">Nachricht vorbereiten</h3>
 
                     <div class="form-row">
@@ -3956,37 +3957,6 @@
 
     <!-- ===== MODALS ===== -->
 
-    <!-- BEWERBUNG -->
-    <!-- Schnellbewerbung -->
-    <div class="modal-overlay" id="applyModal">
-        <div class="modal-content modal-content-dark">
-            <button class="modal-close" onclick="closeModal('applyModal')">✕</button>
-            <h3 class="modal-title" id="applyTargetTitle">Schnellbewerbung</h3>
-            <p class="modal-body" style="margin-bottom:1.5rem;">Bereiten Sie Ihre Bewerbung vor und senden Sie sie anschließend mit Ihrem E-Mail-Programm.</p>
-            <form onsubmit="prepareMail(event, true)">
-                <div class="form-group">
-                    <label for="app_name">Name</label>
-                    <input type="text" id="app_name" class="form-control" required placeholder="Vor- und Nachname">
-                </div>
-                <div class="form-group">
-                    <label for="app_phone">Telefonnummer</label>
-                    <input type="tel" id="app_phone" class="form-control" required placeholder="0170 1234567">
-                </div>
-                <div class="form-group">
-                    <label for="app_email">E-Mail</label>
-                    <input type="email" id="app_email" class="form-control" required placeholder="ihre@email.de">
-                </div>
-                <div class="form-group">
-                    <label for="app_note">Kurze Nachricht</label>
-                    <textarea id="app_note" class="form-control" wrap="soft"
-                        placeholder="Erzählen Sie uns kurz von Ihrer Erfahrung..."></textarea>
-                </div>
-                <p class="mail-instructions">Senden Sie die vorbereitete Nachricht anschließend in Ihrem E-Mail-Programm an <a href="mailto:info@zahn360.com">info@zahn360.com</a>. Bitte keine Patientendaten angeben.</p><button type="submit" class="btn btn-primary"
-                    style="width:100%;background:var(--white);color:var(--black);border-color:var(--white);">E-Mail vorbereiten</button><div class="mail-instructions" hidden><a data-draft-link href="mailto:info@zahn360.com">E-Mail-Programm öffnen und dort senden</a></div>
-            </form>
-        </div>
-    </div>
-    <!-- /BEWERBUNG -->
 
     <!-- Patienten Modal -->
     <div class="modal-overlay" id="patientModal">
@@ -4097,15 +4067,10 @@
             });
         });
 
-        function openApplyModal(title) {
-            document.getElementById('applyTargetTitle').innerText = 'Bewerbung — ' + title;
-            document.querySelector('#applyModal [data-draft-link]').parentElement.hidden = true; openModal('applyModal');
-        }
-
-        function prepareMail(event, application) {
+        function prepareMail(event) {
             event.preventDefault();
             const form = event.target;
-            const subject = application ? document.getElementById('applyTargetTitle').textContent : 'Kontakt über ZAHN 360';
+            const subject = 'Kontakt über ZAHN 360';
             const body = Array.from(form.querySelectorAll('input,select,textarea'), field => {
                 const value = field.tagName === 'SELECT' ? field.selectedOptions[0].textContent : field.value.trim();
                 return (field.labels[0]?.textContent || 'Ich bin') + ': ' + value;
